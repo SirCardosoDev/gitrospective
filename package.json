@@ -1,0 +1,42 @@
+{
+  "name": "gitrospective",
+  "version": "1.0.0",
+  "description": "Your year in code, unwrapped. A beautiful, shareable year-in-review story generated from your git history. 100% local.",
+  "homepage": "https://sircardosodev.github.io/gitrospective/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SirCardosoDev/gitrospective.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SirCardosoDev/gitrospective/issues"
+  },
+  "type": "module",
+  "bin": {
+    "gitrospective": "bin/gitrospective.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "scripts": {
+    "start": "node bin/gitrospective.js",
+    "demo": "node bin/gitrospective.js --demo",
+    "build:demo": "node bin/gitrospective.js --demo --lang en --no-open --out docs/index.html && node bin/gitrospective.js --demo --lang pt --no-open --out docs/pt/index.html",
+    "test": "node --test"
+  },
+  "keywords": [
+    "git",
+    "wrapped",
+    "year-in-review",
+    "developer",
+    "stats",
+    "commits",
+    "cli",
+    "visualization",
+    "productivity"
+  ],
+  "engines": {
+    "node": ">=18.3"
+  },
+  "license": "MIT"
+}

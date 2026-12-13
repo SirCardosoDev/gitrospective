@@ -1,0 +1,4 @@
+node_modules/
+gitrospective-*.html
+*.log
+.DS_Store
