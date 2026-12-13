@@ -1,6 +1,10 @@
 import fs from 'node:fs';
 
 const TEMPLATE = new URL('./template.html', import.meta.url);
+const PKG = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+// "git+https://github.com/user/repo.git" -> "github.com/user/repo" (printed on the share card)
+const REPO = String((PKG.repository && PKG.repository.url) || 'github.com')
+  .replace(/^git\+/, '').replace(/^https?:\/\//, '').replace(/\.git$/, '');
 const LS = String.fromCharCode(0x2028);
 const PS = String.fromCharCode(0x2029);
 
@@ -18,5 +22,6 @@ export function renderHtml(stats) {
   return template
     .split('__TITLE__').join(title)
     .split('__LANG__').join(stats.lang === 'pt' ? 'pt-BR' : 'en')
+    .split('__REPO__').join(REPO)
     .split('__DATA__').join(json);
 }

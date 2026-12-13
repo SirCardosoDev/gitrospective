@@ -16,7 +16,8 @@ const HELP = `
   Your year in code, unwrapped. 100% local.
 
   Usage
-    $ npx gitrospective [path...] [options]
+    $ gitrospective [path...] [options]
+    $ npx github:SirCardosoDev/gitrospective [path...] [options]
 
     path...              Repositories, or folders full of them (scanned recursively).
                          Defaults to the current directory.
@@ -37,10 +38,10 @@ const HELP = `
     -h, --help           Show this help
 
   Examples
-    $ npx gitrospective                       # current repo
-    $ npx gitrospective ~/code                # every repo under ~/code
-    $ npx gitrospective --year 2025 --lang pt
-    $ npx gitrospective . --team              # the whole team's year
+    $ gitrospective                       # current repo
+    $ gitrospective ~/code                # every repo under ~/code
+    $ gitrospective --year 2025 --lang pt
+    $ gitrospective . --team              # the whole team's year
 `;
 
 const tty = process.stderr.isTTY && !process.env.NO_COLOR;

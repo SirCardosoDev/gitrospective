@@ -57,6 +57,8 @@ test('rendered HTML cannot be broken out of by commit messages', () => {
   const dataBlock = html.split('<script id="data" type="application/json">')[1].split('</script>')[0];
   assert.ok(!dataBlock.includes('<'), 'data block must not contain raw "<"');
   assert.ok(JSON.parse(dataBlock).first.subject.startsWith('</script>'));
+  assert.ok(!/__[A-Z]+__/.test(html), 'every template placeholder must be filled');
+  assert.ok(html.includes('github.com/SirCardosoDev/gitrospective'), 'share card points to the repo');
 });
 
 test('maps languages and ignores generated files', () => {

@@ -22,16 +22,23 @@
 ## Começo rápido
 
 ```bash
-npx gitrospective              # dentro de qualquer repositório git
-npx gitrospective ~/code       # todos os repositórios de uma pasta, numa story só
-npx gitrospective --demo       # sem repo? veja com dados fictícios
+npx github:SirCardosoDev/gitrospective            # dentro de qualquer repositório git
+npx github:SirCardosoDev/gitrospective ~/code     # todos os repositórios de uma pasta, numa story só
+npx github:SirCardosoDev/gitrospective --demo     # sem repo? veja com dados fictícios
 ```
 
-Ele lê seu histórico, mostra um resumo no terminal e abre sua story no navegador.
-
-> Ainda não está no npm? Rode direto do GitHub: `npx github:SirCardosoDev/gitrospective`
+O `npx` baixa direto do GitHub; depois ele lê seu histórico, mostra um resumo no terminal e abre sua story no navegador.
 
 Precisa de **Node.js 18.3+** e **git**. Zero dependências, nada para instalar, sem login.
+
+> **O PowerShell diz "a execução de scripts foi desabilitada"?** Digite `npx.cmd` no lugar de `npx`.
+
+Vai usar bastante? Instale o comando `gitrospective` uma vez:
+
+```bash
+npm install -g github:SirCardosoDev/gitrospective
+gitrospective ~/code
+```
 
 ## O que tem na sua story
 

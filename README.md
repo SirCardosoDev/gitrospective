@@ -29,16 +29,23 @@
 ## Quick start
 
 ```bash
-npx gitrospective              # inside any git repository
-npx gitrospective ~/code       # every repository inside a folder, in one story
-npx gitrospective --demo       # no repo? see it with fake data
+npx github:SirCardosoDev/gitrospective            # inside any git repository
+npx github:SirCardosoDev/gitrospective ~/code     # every repository inside a folder, in one story
+npx github:SirCardosoDev/gitrospective --demo     # no repo? see it with fake data
 ```
 
-That's it. It reads your history, prints a summary in the terminal and opens your story in the browser.
-
-> Not on npm yet? Run it straight from GitHub: `npx github:SirCardosoDev/gitrospective`
+That's it. `npx` fetches it straight from GitHub, then it reads your history, prints a summary in the terminal and opens your story in the browser.
 
 Requires **Node.js 18.3+** and **git**. No dependencies, no install, no sign-in.
+
+> **Windows PowerShell says "running scripts is disabled"?** Type `npx.cmd` instead of `npx`.
+
+Using it a lot? Install the `gitrospective` command once:
+
+```bash
+npm install -g github:SirCardosoDev/gitrospective
+gitrospective ~/code
+```
 
 ## What's in your story
 
@@ -74,8 +81,10 @@ to share even if your work lives in private repositories.
 ## Options
 
 ```
-npx gitrospective [path...] [options]
+gitrospective [path...] [options]
 ```
+
+(Or prefix any example with `npx github:SirCardosoDev/` instead of installing.)
 
 | Option | Description |
 |---|---|
@@ -92,10 +101,10 @@ npx gitrospective [path...] [options]
 | `--demo` | Build a story from fake data |
 
 ```bash
-npx gitrospective ~/work ~/side-projects    # one folder at a time, or a parent folder
-npx gitrospective -a me@work.com,me@home.dev # all your identities
-npx gitrospective . --team --year 2025       # your team's 2025
-npx gitrospective --json | jq .totals        # just the numbers
+gitrospective ~/work ~/side-projects     # several folders in one story
+gitrospective -a me@work.com,me@home.dev  # all your identities
+gitrospective . --team --year 2025        # your team's 2025
+gitrospective --json | jq .totals         # just the numbers
 ```
 
 ## Privacy

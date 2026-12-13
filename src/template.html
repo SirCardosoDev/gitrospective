@@ -324,7 +324,7 @@ const STR = {
     shortest: 'Shortest message', prefix: 'Favorite prefix',
     summaryPre: 'Your <b>{year}</b>, unwrapped', download: 'Download image', copy: 'Copy summary', copied: 'Copied! Paste it anywhere ✨', replay: 'Replay',
     card: { tagline: 'my year in code', commits: 'Commits', added: 'Lines added', days: 'Active days', streak: 'Longest streak', lang: 'Top language', golden: 'Golden hour', daysUnit: 'days' },
-    share: 'My {year} in code: {commits} commits, +{added} lines, {days} active days and a {streak}-day streak. Top language: {lang}. I’m {persona} {emoji}\n\nUnwrap yours → npx gitrospective',
+    share: 'My {year} in code: {commits} commits, +{added} lines, {days} active days and a {streak}-day streak. Top language: {lang}. I’m {persona} {emoji}\n\nUnwrap yours → __REPO__',
   },
   pt: {
     hi: 'E aí, {name}!', hiTeam: 'E aí, time!', ready: 'Seu <b>{year}</b> em código está pronto.', unwrap: 'Abrir ▶',
@@ -357,7 +357,7 @@ const STR = {
     shortest: 'Mensagem mais curta', prefix: 'Prefixo favorito',
     summaryPre: 'Seu <b>{year}</b> em resumo', download: 'Baixar imagem', copy: 'Copiar resumo', copied: 'Copiado! Cola onde quiser ✨', replay: 'Rever',
     card: { tagline: 'meu ano em código', commits: 'Commits', added: 'Linhas adicionadas', days: 'Dias ativos', streak: 'Maior sequência', lang: 'Linguagem top', golden: 'Hora de ouro', daysUnit: 'dias' },
-    share: 'Meu {year} em código: {commits} commits, +{added} linhas, {days} dias ativos e uma sequência de {streak} dias. Linguagem top: {lang}. Sou {persona} {emoji}\n\nVeja o seu → npx gitrospective',
+    share: 'Meu {year} em código: {commits} commits, +{added} linhas, {days} dias ativos e uma sequência de {streak} dias. Linguagem top: {lang}. Sou {persona} {emoji}\n\nVeja o seu → __REPO__',
   },
 };
 const LANG = String(D.lang || 'en').toLowerCase().startsWith('pt') ? 'pt' : 'en';
@@ -848,8 +848,9 @@ function drawCard(cv) {
   // footer
   c.textAlign = 'left';
   c.fillStyle = 'rgba(255,255,255,.9)';
+  fit(c, '__REPO__', W - P * 2 - 260, 30, 700);
+  c.fillText('__REPO__', P, H - 44);
   c.font = `700 30px ${CF}`;
-  c.fillText('npx gitrospective', P, H - 44);
   c.textAlign = 'right';
   c.fillStyle = 'rgba(255,255,255,.6)';
   c.fillText('#gitrospective', W - P, H - 44);
