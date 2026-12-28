@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>__TITLE__</title>
-<meta name="description" content="A year in code, unwrapped. Generated locally by gitrospective.">
+<meta name="description" content="A year in code, unwrapped. Made with gitrospective.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%23f97316'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='22' cy='20' r='6' fill='%23fff'/%3E%3Ccircle cx='22' cy='44' r='6' fill='%23fff'/%3E%3Ccircle cx='44' cy='28' r='6' fill='%23fff'/%3E%3Cpath d='M22 26v12M44 34c0 6-8 6-16 8' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -139,7 +139,7 @@ body {
 .s-intro { --g: radial-gradient(130% 80% at 50% 0%, #6d28d9 0%, #2e1065 45%, #07060d 100%); text-align: center; }
 .s-intro .content { align-items: center; }
 .year {
-  font-size: calc(var(--u) * 35); font-weight: 900; letter-spacing: -.06em; line-height: .85;
+  font-size: calc(var(--u) * 35); font-weight: 900; letter-spacing: -.06em; line-height: .85; padding: 0 .06em;
   background: linear-gradient(180deg, #fff 20%, rgba(255, 255, 255, .35));
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 calc(var(--u) * 2) calc(var(--u) * 8) rgba(236, 72, 153, .45));
@@ -161,6 +161,8 @@ body {
 .btn:hover { transform: translateY(-2px) scale(1.03); }
 .btn.ghost { background: rgba(255, 255, 255, .14); color: #fff; box-shadow: none; border: 1px solid rgba(255, 255, 255, .22); }
 .hint { font-size: calc(var(--u) * 3.2); opacity: .55; }
+.hint-link { font-size: calc(var(--u) * 3.8); font-weight: 700; color: #fff; text-underline-offset: .25em; }
+a.btn { text-decoration: none; }
 
 /* ---------- per-slide palettes ---------- */
 .s-commits { --g: linear-gradient(160deg, #5b21b6, #1e1b4b 58%, #0b0a1f); }
@@ -227,7 +229,7 @@ body {
 .track { height: calc(var(--u) * 2.6); border-radius: 99px; background: rgba(255, 255, 255, .12); overflow: hidden; }
 .track i { display: block; height: 100%; width: var(--w); border-radius: inherit; background: var(--c); transform-origin: left; transform: scaleX(0); transition: transform 1.1s var(--ease); transition-delay: calc(var(--i) * 110ms + 400ms); }
 .active .track i { transform: scaleX(1); }
-.swatch { display: inline-block; width: .7em; height: .7em; border-radius: 50%; background: var(--c); margin-right: .25em; vertical-align: .05em; box-shadow: 0 0 0 3px rgba(255, 255, 255, .15); }
+.swatch { display: inline-block; width: .7em; height: .7em; border-radius: 50%; background: var(--c); margin-right: .5em; vertical-align: .05em; box-shadow: 0 0 0 3px rgba(255, 255, 255, .15); }
 
 /* ---------- lists ---------- */
 .list { display: flex; flex-direction: column; gap: calc(var(--u) * 2.4); margin-top: calc(var(--u) * 2); }
@@ -295,14 +297,16 @@ const D = JSON.parse(document.getElementById('data').textContent);
 const STR = {
   en: {
     hi: 'Hey {name},', hiTeam: 'Hey team,', ready: 'your <b>{year}</b> in code is ready.', unwrap: 'Unwrap ▶',
+    tryGithub: 'See yours by GitHub username →', publicOnly: 'Public GitHub commits only', partial: 'Based on your {n} most recent public commits', another: 'Another user',
     hint: 'Tap or use ← → · hold to pause', navHint: '← → to navigate · space to pause',
-    commitsPre: 'This year you made', commits: 'commits',
-    commitsSub: 'across <b>{repos}</b> {reposWord} on <b>{days}</b> different days.', repo1: 'repository', repoN: 'repositories',
+    units: { commit: ['commit', 'commits'], publicCommit: ['public commit', 'public commits'], repo: ['repository', 'repositories'], day: ['day', 'days'], activeDay: ['active day', 'active days'] },
+    commitsPre: 'This year you made',
+    commitsSub: 'across <b>{repos}</b> on <b>{days}</b>.',
     perDay: 'That’s <b>{n}</b> per day you showed up.',
     linesPre: 'You wrote', linesWord: 'lines of code', deletedPre: 'and deleted',
     pagesBooks: 'Printed, that’s ~<b>{pages}</b> pages. About <b>{books}</b> novels’ worth.', pagesOnly: 'Printed, that’s ~<b>{pages}</b> pages.',
     deleteHero: 'Deleting code is a feature too. ✂️',
-    monthPre: 'Your busiest month was', monthSub: '<b>{n}</b> commits. Something big was happening.',
+    monthPre: 'Your busiest month was', monthSub: '<b>{n}</b>. Something big was happening.',
     firstCommit: 'It all started on <b>{date}</b> at <b>{time}</b>:',
     punchPre: 'Your golden hour', punchSub: 'You commit the most at <b>{hour}</b>, and <b>{weekday}</b> is your favorite day.',
     personaPre: 'Your coder personality is…',
@@ -314,28 +318,31 @@ const STR = {
       freeSpirit: ['🌊', 'The Free Spirit', 'Morning, midnight, Sunday: you code whenever inspiration strikes.'],
     },
     latePre: 'Your latest night', lateSub: 'On <b>{date}</b>, in <b>{repo}</b>, you committed:',
-    streakPre: 'Longest streak', streakDays: 'days in a row',
-    busiest: 'Busiest day: <b>{date}</b>, with <b>{n}</b> commits.', rest: 'Longest break: <b>{n}</b> days. Rest is part of the job. 🌴',
-    langPre: 'Your top language was', langSub: '<b>{pct}%</b> of all the lines you touched.',
-    reposPre: 'Where you spent your time', filesPre: 'Your most-edited files', topFile: 'Most-edited file', times: '{n} commits',
+    streakPre: 'Longest streak', streakDays: ['day', 'days in a row'],
+    busiest: 'Busiest day: <b>{date}</b>, with <b>{n}</b>.', rest: 'Longest break: <b>{n}</b>. Rest is part of the job. 🌴',
+    langPre: 'Your top language was', langSub: '<b>{pct}%</b> of all the lines you touched.', langSubGithub: '<b>{pct}%</b> of the code in the repositories you committed to most.',
+    reposPre: 'Where you spent your time', filesPre: 'Your most-edited files', topFile: 'Most-edited file',
     bigPre: 'The Big One', bigSub: '<b>{files}</b> files changed on <b>{date}</b> in <b>{repo}</b>.',
     msgPre: 'In your commit messages…',
     fixes: 'times you wrote “fix”', wips: 'commits called “wip”', emojis: 'commits with emoji', avgLen: 'characters per message, on average',
     shortest: 'Shortest message', prefix: 'Favorite prefix',
     summaryPre: 'Your <b>{year}</b>, unwrapped', download: 'Download image', copy: 'Copy summary', copied: 'Copied! Paste it anywhere ✨', replay: 'Replay',
-    card: { tagline: 'my year in code', commits: 'Commits', added: 'Lines added', days: 'Active days', streak: 'Longest streak', lang: 'Top language', golden: 'Golden hour', daysUnit: 'days' },
-    share: 'My {year} in code: {commits} commits, +{added} lines, {days} active days and a {streak}-day streak. Top language: {lang}. I’m {persona} {emoji}\n\nUnwrap yours → __REPO__',
+    card: { tagline: 'my year in code', commits: 'Commits', added: 'Lines added', repos: 'Repositories', days: 'Active days', streak: 'Longest streak', lang: 'Top language', golden: 'Golden hour' },
+    share: 'My {year} in code: {commits}, +{added} lines, {days} and a {streak}-day streak. Top language: {lang}. I’m {persona} {emoji}\n\nUnwrap yours → __REPO__',
+    shareGithub: 'My {year} in code: {publicCommits} in {repos}, {days} and a {streak}-day streak. Top language: {lang}. I’m {persona} {emoji}\n\nUnwrap yours → __REPO__',
   },
   pt: {
     hi: 'E aí, {name}!', hiTeam: 'E aí, time!', ready: 'Seu <b>{year}</b> em código está pronto.', unwrap: 'Abrir ▶',
+    tryGithub: 'Veja o seu pelo usuário do GitHub →', publicOnly: 'Só commits públicos do GitHub', partial: 'Com base nos seus {n} commits públicos mais recentes', another: 'Outro usuário',
     hint: 'Toque ou use ← → · segure para pausar', navHint: '← → para navegar · espaço para pausar',
-    commitsPre: 'Este ano você fez', commits: 'commits',
-    commitsSub: 'em <b>{repos}</b> {reposWord}, em <b>{days}</b> dias diferentes.', repo1: 'repositório', repoN: 'repositórios',
+    units: { commit: ['commit', 'commits'], publicCommit: ['commit público', 'commits públicos'], repo: ['repositório', 'repositórios'], day: ['dia', 'dias'], activeDay: ['dia ativo', 'dias ativos'] },
+    commitsPre: 'Este ano você fez',
+    commitsSub: 'em <b>{repos}</b>, ao longo de <b>{days}</b>.',
     perDay: 'Uma média de <b>{n}</b> por dia em que você apareceu.',
     linesPre: 'Você escreveu', linesWord: 'linhas de código', deletedPre: 'e apagou',
     pagesBooks: 'Impresso, isso dá umas <b>{pages}</b> páginas. Uns <b>{books}</b> livros.', pagesOnly: 'Impresso, isso dá umas <b>{pages}</b> páginas.',
     deleteHero: 'Apagar código também é feature. ✂️',
-    monthPre: 'Seu mês mais intenso foi', monthSub: '<b>{n}</b> commits. Alguma coisa grande estava rolando.',
+    monthPre: 'Seu mês mais intenso foi', monthSub: '<b>{n}</b>. Alguma coisa grande estava rolando.',
     firstCommit: 'Tudo começou em <b>{date}</b>, às <b>{time}</b>:',
     punchPre: 'Sua hora de ouro', punchSub: 'Você commita mais às <b>{hour}</b>, e <b>{weekday}</b> é o seu dia favorito.',
     personaPre: 'Sua personalidade dev é…',
@@ -347,17 +354,18 @@ const STR = {
       freeSpirit: ['🌊', 'Espírito Livre', 'Manhã, madrugada, domingo: você programa quando a inspiração bate.'],
     },
     latePre: 'Sua noite mais longa', lateSub: 'Em <b>{date}</b>, no <b>{repo}</b>, você commitou:',
-    streakPre: 'Maior sequência', streakDays: 'dias seguidos',
-    busiest: 'Dia mais intenso: <b>{date}</b>, com <b>{n}</b> commits.', rest: 'Maior pausa: <b>{n}</b> dias. Descansar também faz parte. 🌴',
-    langPre: 'Sua linguagem nº 1 foi', langSub: '<b>{pct}%</b> de todas as linhas que você mexeu.',
-    reposPre: 'Onde você passou seu tempo', filesPre: 'Seus arquivos mais editados', topFile: 'Arquivo mais editado', times: '{n} commits',
+    streakPre: 'Maior sequência', streakDays: ['dia', 'dias seguidos'],
+    busiest: 'Dia mais intenso: <b>{date}</b>, com <b>{n}</b>.', rest: 'Maior pausa: <b>{n}</b>. Descansar também faz parte. 🌴',
+    langPre: 'Sua linguagem nº 1 foi', langSub: '<b>{pct}%</b> de todas as linhas que você mexeu.', langSubGithub: '<b>{pct}%</b> do código nos repositórios em que você mais commitou.',
+    reposPre: 'Onde você passou seu tempo', filesPre: 'Seus arquivos mais editados', topFile: 'Arquivo mais editado',
     bigPre: 'O Commitzão', bigSub: '<b>{files}</b> arquivos alterados em <b>{date}</b>, no <b>{repo}</b>.',
     msgPre: 'Nas suas mensagens de commit…',
     fixes: 'vezes que você escreveu “fix”', wips: 'commits chamados “wip”', emojis: 'commits com emoji', avgLen: 'caracteres por mensagem, em média',
     shortest: 'Mensagem mais curta', prefix: 'Prefixo favorito',
     summaryPre: 'Seu <b>{year}</b> em resumo', download: 'Baixar imagem', copy: 'Copiar resumo', copied: 'Copiado! Cola onde quiser ✨', replay: 'Rever',
-    card: { tagline: 'meu ano em código', commits: 'Commits', added: 'Linhas adicionadas', days: 'Dias ativos', streak: 'Maior sequência', lang: 'Linguagem top', golden: 'Hora de ouro', daysUnit: 'dias' },
-    share: 'Meu {year} em código: {commits} commits, +{added} linhas, {days} dias ativos e uma sequência de {streak} dias. Linguagem top: {lang}. Sou {persona} {emoji}\n\nVeja o seu → __REPO__',
+    card: { tagline: 'meu ano em código', commits: 'Commits', added: 'Linhas adicionadas', repos: 'Repositórios', days: 'Dias ativos', streak: 'Maior sequência', lang: 'Linguagem top', golden: 'Hora de ouro' },
+    share: 'Meu {year} em código: {commits}, +{added} linhas, {days} e uma sequência de {streakDays}. Linguagem top: {lang}. Sou {persona} {emoji}\n\nVeja o seu → __REPO__',
+    shareGithub: 'Meu {year} em código: {publicCommits} em {repos}, {days} e uma sequência de {streakDays}. Linguagem top: {lang}. Sou {persona} {emoji}\n\nVeja o seu → __REPO__',
   },
 };
 const LANG = String(D.lang || 'en').toLowerCase().startsWith('pt') ? 'pt' : 'en';
@@ -369,6 +377,7 @@ const t = (tpl, vars = {}) => tpl.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? e
 const plain = (tpl, vars = {}) => tpl.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : '')).replace(/<[^>]+>/g, '');
 const nf = new Intl.NumberFormat(LOCALE);
 const fmt = (n) => nf.format(Math.round(n));
+const count = (n, unit) => `${fmt(n)} ${S.units[unit][n === 1 ? 0 : 1]}`; // "1 commit", "2 commits"
 const fmt1 = (n) => new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 1 }).format(n);
 const pct = (x) => Math.round(x * 100);
 const monthName = (i, style = 'long') => {
@@ -392,6 +401,7 @@ const R = (i) => `style="--i:${i}"`;
 
 /* -------------------------------------------------------------- slides */
 const T = D.totals;
+const GITHUB = D.source === 'github'; // made on the website: public commits, no line counts
 const slides = [];
 const add = (cls, html, opts = {}) => slides.push({ cls, html, ...opts });
 const persona = S.persona[D.personality.key] || S.persona.freeSpirit;
@@ -405,15 +415,17 @@ add('s-intro', `
     <div class="spacer"></div>
     <p ${R(3)} class="rise"><button class="btn" data-action="next">${S.unwrap}</button></p>
     <p class="hint rise" style="--i:4">${S.hint}</p>
+    ${GITHUB ? `<p class="hint rise" style="--i:5">${D.partial ? t(S.partial, { n: fmt(T.commits) }) : S.publicOnly}</p>` : ''}
+    ${D.demo ? `<p class="rise" style="--i:5"><a class="hint-link" href="https://sircardosodev.github.io/gitrospective/github/?lang=${LANG}">${S.tryGithub}</a></p>` : ''}
   </div>`, { manual: true });
 
 add('s-commits', `${blobs('#8b5cf6', '#22d3ee')}
   <div class="content">
     <p ${R(0)} class="kicker rise">${S.commitsPre}</p>
     <p class="huge rise" style="--i:1" data-count="${T.commits}">0</p>
-    <p ${R(2)} class="title rise">${S.commits}</p>
+    <p ${R(2)} class="title rise">${S.units.commit[T.commits === 1 ? 0 : 1]}</p>
     <div class="spacer"></div>
-    <p ${R(3)} class="text rise">${t(S.commitsSub, { repos: fmt(T.repos), reposWord: T.repos === 1 ? S.repo1 : S.repoN, days: fmt(T.activeDays) })}</p>
+    <p ${R(3)} class="text rise">${t(S.commitsSub, { repos: count(T.repos, 'repo'), days: count(T.activeDays, 'day') })}</p>
     <p ${R(4)} class="text rise">${t(S.perDay, { n: fmt1(T.perActiveDay) })}</p>
   </div>`);
 
@@ -441,7 +453,7 @@ if (T.added + T.deleted > 0) {
     <div class="content">
       <p ${R(0)} class="kicker rise">${S.monthPre}</p>
       <p ${R(1)} class="title rise accent">${esc(monthName(D.busiestMonth))}</p>
-      <p ${R(2)} class="text rise">${t(S.monthSub, { n: fmt(D.byMonth[D.busiestMonth]) })}</p>
+      <p ${R(2)} class="text rise">${t(S.monthSub, { n: count(D.byMonth[D.busiestMonth], 'commit') })}</p>
       <div class="months">${bars}</div>
       ${D.first ? `<div class="spacer"></div><p ${R(3)} class="small rise">${t(S.firstCommit, { date: dateStr(D.first.date), time: timeStr(D.first.time) })}</p>
       <p ${R(4)} class="quote rise" style="font-size:calc(var(--u)*4)">${esc(D.first.subject)}</p>` : ''}
@@ -497,11 +509,11 @@ if (D.longestStreak && D.longestStreak.length) {
     <div class="content">
       <p ${R(0)} class="kicker rise">${S.streakPre} 🔥</p>
       <p class="huge rise" style="--i:1" data-count="${st.length}">0</p>
-      <p ${R(2)} class="title rise">${S.streakDays}</p>
+      <p ${R(2)} class="title rise">${S.streakDays[st.length === 1 ? 0 : 1]}</p>
       <p ${R(3)} class="text rise"><b>${esc(dateStr(st.from))} → ${esc(dateStr(st.to))}</b></p>
       <div class="spacer"></div>
-      ${D.busiestDay ? `<p ${R(4)} class="text rise">${t(S.busiest, { date: dateStr(D.busiestDay.date), n: fmt(D.busiestDay.commits) })}</p>` : ''}
-      ${D.longestBreak && D.longestBreak.length > 2 ? `<p ${R(5)} class="text rise">${t(S.rest, { n: fmt(D.longestBreak.length) })}</p>` : ''}
+      ${D.busiestDay ? `<p ${R(4)} class="text rise">${t(S.busiest, { date: dateStr(D.busiestDay.date), n: count(D.busiestDay.commits, 'commit') })}</p>` : ''}
+      ${D.longestBreak && D.longestBreak.length > 2 ? `<p ${R(5)} class="text rise">${t(S.rest, { n: count(D.longestBreak.length, 'day') })}</p>` : ''}
     </div>`);
 }
 
@@ -517,24 +529,24 @@ if (D.languages.length) {
     <div class="content">
       <p ${R(0)} class="kicker rise">${S.langPre}</p>
       <p ${R(1)} class="title rise" style="font-size:calc(var(--u)*13)">${esc(top.name)}</p>
-      <p ${R(2)} class="text rise">${t(S.langSub, { pct: pct(top.share) })}</p>
+      <p ${R(2)} class="text rise">${t(GITHUB ? S.langSubGithub : S.langSub, { pct: pct(top.share) })}</p>
       <div class="langs">${rows}</div>
     </div>`);
 }
 
 if (T.repos > 1 && D.topRepos.length) {
   const rows = D.topRepos.map((r, i) => `
-    <div class="item rise" style="--i:${i + 1}"><span class="n">${i + 1}</span><span class="name">${esc(r.name)}</span><span class="meta">${t(S.times, { n: fmt(r.commits) })}</span></div>`).join('');
+    <div class="item rise" style="--i:${i + 1}"><span class="n">${i + 1}</span><span class="name">${esc(r.name)}</span><span class="meta">${count(r.commits, 'commit')}</span></div>`).join('');
   const f = D.topFiles[0];
   add('s-repos', `${blobs('#818cf8', '#f0abfc')}
     <div class="content">
       <p ${R(0)} class="kicker rise">${S.reposPre}</p>
       <div class="list">${rows}</div>
-      ${f ? `<div class="spacer"></div><div class="card rise" style="--i:7"><p class="small">${S.topFile}</p><p class="text mono"><b>${esc(f.path)}</b></p><p class="small">${esc(f.repo)} · ${t(S.times, { n: fmt(f.commits) })}</p></div>` : ''}
+      ${f ? `<div class="spacer"></div><div class="card rise" style="--i:7"><p class="small">${S.topFile}</p><p class="text mono"><b>${esc(f.path)}</b></p><p class="small">${esc(f.repo)} · ${count(f.commits, 'commit')}</p></div>` : ''}
     </div>`);
 } else if (D.topFiles.length) {
   const rows = D.topFiles.map((f, i) => `
-    <div class="item rise" style="--i:${i + 1}"><span class="n">${i + 1}</span><span class="name mono" style="font-size:calc(var(--u)*3.8)">${esc(f.path.split('/').slice(-2).join('/'))}</span><span class="meta">${t(S.times, { n: fmt(f.commits) })}</span></div>`).join('');
+    <div class="item rise" style="--i:${i + 1}"><span class="n">${i + 1}</span><span class="name mono" style="font-size:calc(var(--u)*3.8)">${esc(f.path.split('/').slice(-2).join('/'))}</span><span class="meta">${count(f.commits, 'commit')}</span></div>`).join('');
   add('s-repos', `${blobs('#818cf8', '#f0abfc')}
     <div class="content">
       <p ${R(0)} class="kicker rise">${S.filesPre}</p>
@@ -581,6 +593,7 @@ add('s-summary', `
       <button class="btn" data-action="download">⬇ ${S.download}</button>
       <button class="btn ghost" data-action="copy">${S.copy}</button>
       <button class="btn ghost" data-action="replay">↺ ${S.replay}</button>
+      ${GITHUB ? `<a class="btn ghost" href="?lang=${LANG}">${S.another}</a>` : ''}
     </div>
   </div>`, { manual: true });
 
@@ -695,9 +708,10 @@ function toast(msg) {
 /* ------------------------------------------------------- share card */
 const topLang = D.languages[0] ? D.languages[0].name : '—';
 function shareText() {
-  return plain(S.share, {
-    year: D.year, commits: fmt(T.commits), added: fmt(T.added), days: fmt(T.activeDays),
-    streak: fmt(D.longestStreak.length || 0), lang: topLang, persona: persona[1], emoji: persona[0],
+  return plain(GITHUB ? S.shareGithub : S.share, {
+    year: D.year, commits: count(T.commits, 'commit'), publicCommits: count(T.commits, 'publicCommit'), repos: count(T.repos, 'repo'),
+    added: fmt(T.added), days: count(T.activeDays, 'activeDay'),
+    streak: fmt(D.longestStreak.length || 0), streakDays: count(D.longestStreak.length || 0, 'day'), lang: topLang, persona: persona[1], emoji: persona[0],
   });
 }
 async function copySummary() {
@@ -806,9 +820,9 @@ function drawCard(cv) {
   // tiles
   const tiles = [
     [S.card.commits, fmt(T.commits)],
-    [S.card.added, '+' + fmt(T.added)],
+    GITHUB ? [S.card.repos, fmt(T.repos)] : [S.card.added, '+' + fmt(T.added)],
     [S.card.days, fmt(T.activeDays)],
-    [S.card.streak, `${fmt(D.longestStreak.length || 0)} ${S.card.daysUnit}`],
+    [S.card.streak, count(D.longestStreak.length || 0, 'day')],
     [S.card.lang, topLang],
     [S.card.golden, hourStr(D.goldenHour)],
   ];

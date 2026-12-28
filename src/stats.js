@@ -32,6 +32,27 @@ function dayIndex(date) {
   return Date.UTC(y, m - 1, d) / DAY;
 }
 
+/** Splits "2026-03-14T23:41:07-03:00" keeping the author's own wall clock. */
+export function wallClock(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso || '');
+  if (!m) return null;
+  const [, y, mo, d, h, mi] = m;
+  return {
+    date: `${y}-${mo}-${d}`,
+    year: +y,
+    month: +mo - 1,
+    hour: +h,
+    minute: +mi,
+    weekday: (new Date(Date.UTC(+y, +mo - 1, +d)).getUTCDay() + 6) % 7, // 0 = Monday
+    ts: Date.parse(iso),
+  };
+}
+
+export function defaultYear() {
+  const now = new Date();
+  return now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
+}
+
 function slimCommit(c) {
   if (!c) return null;
   return {
@@ -130,7 +151,7 @@ export function computeStats(commits, meta) {
     const subject = c.subject || '';
     msgChars += subject.length;
     if (subject && (!shortest || subject.length < shortest.subject.length)) shortest = c;
-    if (/\bfix/i.test(subject) || /\bcorrig/i.test(subject)) fixes++;
+    if (/\bfix/i.test(subject) || /\bcorr(ig|e[cç][aãoõ])/i.test(subject)) fixes++;
     if (/\bwip\b/i.test(subject)) wips++;
     if (EMOJI.test(subject)) emojis++;
 
@@ -180,6 +201,7 @@ export function computeStats(commits, meta) {
     name: meta.name,
     lang: meta.lang,
     team: !!meta.team,
+    demo: !!meta.demo,
     generatedAt: new Date().toISOString(),
     totals: {
       commits: total,

@@ -22,6 +22,7 @@
     "start": "node bin/gitrospective.js",
     "demo": "node bin/gitrospective.js --demo",
     "build:demo": "node bin/gitrospective.js --demo --lang en --no-open --out docs/index.html && node bin/gitrospective.js --demo --lang pt --no-open --out docs/pt/index.html",
+    "build:web": "node -e \"for (const f of ['github.js','stats.js','languages.js','story.js','template.html']) require('fs').cpSync('src/'+f,'docs/github/lib/'+f)\"",
     "test": "node --test"
   },
   "keywords": [
