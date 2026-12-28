@@ -14,6 +14,8 @@
 <p align="center">
   <a href="https://SirCardosoDev.github.io/gitrospective/pt/"><b>▶ Veja a demo ao vivo</b></a>
   &nbsp;·&nbsp;
+  <a href="https://SirCardosoDev.github.io/gitrospective/github/?lang=pt"><b>🔎 Busque um usuário do GitHub</b></a>
+  &nbsp;·&nbsp;
   <a href="README.md">🇺🇸 Read in English</a>
 </p>
 
@@ -89,9 +91,20 @@ dá para compartilhar mesmo se o seu trabalho estiver em repositórios privados.
 
 ## Privacidade
 
-- **Nada sai da sua máquina.** O gitrospective roda `git log` localmente. Sem chamadas de rede, sem telemetria, sem tokens, sem API do GitHub.
+- **Nada sai da sua máquina.** O comando roda `git log` localmente. Sem chamadas de rede, sem telemetria, sem tokens, sem API do GitHub.
 - **A story é um único arquivo HTML autocontido**: sem CDN, sem fontes externas, sem rastreadores. Funciona offline.
 - O HTML contém números agregados e algumas mensagens de commit e nomes de arquivo (primeiro commit, maior commit, commit da madrugada, arquivo mais editado). Tenha isso em mente antes de enviar o HTML; o card PNG só tem números.
+- **A [versão do site](https://SirCardosoDev.github.io/gitrospective/github/?lang=pt) é diferente**: seu navegador consulta a API pública do GitHub com o usuário digitado. Não há login nem servidor nosso, e ela só enxerga commits públicos.
+
+## No site, pelo usuário do GitHub
+
+[Digite um usuário](https://SirCardosoDev.github.io/gitrospective/github/?lang=pt) e veja a story sem instalar nada. Ela mostra menos que o comando:
+
+- Só commits públicos na branch padrão de cada repositório: nada privado, nem commits feitos dentro de forks.
+- Sem linhas de código, arquivos mais editados ou maior commit. As linguagens vêm dos cinco repositórios com mais commits.
+- No máximo os 1.000 commits mais recentes do ano (menos em projetos com milhares de cópias, como o kernel do Linux), e o GitHub limita cada visitante a algumas stories por hora.
+
+Dá para mandar o link direto de uma story: `…/gitrospective/github/?u=octocat&y=2026`.
 
 ## Contribuindo
 

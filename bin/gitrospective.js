@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { collect, findRepos, gitConfig } from '../src/collect.js';
-import { computeStats } from '../src/stats.js';
+import { computeStats, defaultYear } from '../src/stats.js';
 import { renderHtml } from '../src/render.js';
 import { demoCommits } from '../src/demo.js';
 
@@ -63,11 +63,6 @@ function detectLang() {
   return loc.toLowerCase().startsWith('pt') ? 'pt' : 'en';
 }
 
-function defaultYear() {
-  const now = new Date();
-  return now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
-}
-
 function openFile(file) {
   const opts = { detached: true, stdio: 'ignore' };
   let child;
@@ -99,7 +94,7 @@ function printSummary(s, lang) {
   row('Lines', `${c.green('+' + nf(T.added))}  ${c.red('−' + nf(T.deleted))}`);
   row('Active days', nf(T.activeDays));
   row('Repos', nf(T.repos));
-  row('Streak', `${nf(s.longestStreak.length)} days`);
+  row('Streak', `${nf(s.longestStreak.length)} ${s.longestStreak.length === 1 ? 'day' : 'days'}`);
   row('Golden hour', `${String(s.goldenHour).padStart(2, '0')}:00`);
   if (top) row('Top language', `${top.name} ${c.dim(`(${Math.round(top.share * 100)}%)`)}`);
   row('Personality', c.magenta(PERSONAS[lang][s.personality.key]));
@@ -198,7 +193,7 @@ async function main() {
     }
   }
 
-  const stats = computeStats(commits, { year, name, lang, team });
+  const stats = computeStats(commits, { year, name, lang, team, demo: o.demo });
   if (o.json) {
     console.log(JSON.stringify(stats, null, 2));
     return;

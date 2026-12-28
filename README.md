@@ -21,6 +21,8 @@
 <p align="center">
   <a href="https://SirCardosoDev.github.io/gitrospective/"><b>▶ Try the live demo</b></a>
   &nbsp;·&nbsp;
+  <a href="https://SirCardosoDev.github.io/gitrospective/github/?lang=en"><b>🔎 Unwrap any GitHub user</b></a>
+  &nbsp;·&nbsp;
   <a href="README.pt-BR.md">🇧🇷 Leia em português</a>
 </p>
 
@@ -109,9 +111,20 @@ gitrospective --json | jq .totals         # just the numbers
 
 ## Privacy
 
-- **Nothing leaves your machine.** gitrospective runs `git log` locally. No network calls, no telemetry, no tokens, no GitHub API.
+- **Nothing leaves your machine.** The command runs `git log` locally. No network calls, no telemetry, no tokens, no GitHub API.
 - **The story is one self-contained HTML file**: no CDNs, no web fonts, no trackers. It works offline.
 - The HTML includes aggregated numbers plus a few commit subjects and file names (first commit, biggest commit, latest-night commit, most-edited file). Keep that in mind before sending the HTML itself around; the PNG card has numbers only.
+- **The [website version](https://SirCardosoDev.github.io/gitrospective/github/) is different**: your browser asks GitHub's public API for the username you type. There is no login and no server of ours, and it only sees public commits.
+
+## On the web, by GitHub username
+
+[Type a username](https://SirCardosoDev.github.io/gitrospective/github/) and get the story without installing anything. It shows less than the command does:
+
+- Public commits on each repository's default branch only: no private work, no commits made inside forks.
+- No line counts, most-edited files or biggest commit. Languages come from the five repositories with the most commits.
+- At most the 1,000 most recent commits of the year (fewer for projects with thousands of re-uploaded copies, like the Linux kernel), and GitHub limits each visitor to a few stories per hour.
+
+You can link straight to a story: `…/gitrospective/github/?u=octocat&y=2026`.
 
 ## How it works
 
@@ -151,6 +164,7 @@ git clone https://github.com/SirCardosoDev/gitrospective
 cd gitrospective
 npm test            # unit tests (node:test, no deps)
 npm run demo        # open the demo story
+npm run build:web   # copy src/ to the website after changing it
 node bin/gitrospective.js ~/code   # try it on your own repos
 ```
 
@@ -160,6 +174,8 @@ node bin/gitrospective.js ~/code   # try it on your own repos
 | [`src/stats.js`](src/stats.js) | Turns commits into the numbers in the story |
 | [`src/template.html`](src/template.html) | The story itself: slides, animations, i18n, share card |
 | [`src/languages.js`](src/languages.js) | Extension → language map and ignored paths |
+| [`src/github.js`](src/github.js) | Gets public commits from GitHub's API, for the website |
+| [`docs/github/index.html`](docs/github/index.html) | The website page that asks for a username |
 | [`bin/gitrospective.js`](bin/gitrospective.js) | The CLI |
 
 If gitrospective made you smile, **⭐ star the repo** and share your card with `#gitrospective`.

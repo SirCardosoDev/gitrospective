@@ -3,6 +3,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { wallClock } from './stats.js';
 
 const exec = promisify(execFile);
 const RS = '\x1e'; // record separator between commits
@@ -101,10 +102,8 @@ function parseLog(stdout, repo) {
     const lines = chunk.split('\n');
     const [hash, name, email, iso, ...rest] = lines[0].split(US);
     const subject = rest.join(' ').trim();
-    // iso looks like 2026-03-14T23:41:07-03:00 : keep the author's own wall clock.
-    const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso || '');
-    if (!m) continue;
-    const [, y, mo, d, h, mi] = m;
+    const clock = wallClock(iso);
+    if (!clock) continue;
     const files = [];
     for (let i = 1; i < lines.length; i++) {
       const line = lines[i];
@@ -117,20 +116,13 @@ function parseLog(stdout, repo) {
       if (file.startsWith('"') && file.endsWith('"')) file = file.slice(1, -1);
       files.push({ path: resolveRename(file), added, deleted, binary: parts[0] === '-' });
     }
-    const weekdaySun0 = new Date(Date.UTC(+y, +mo - 1, +d)).getUTCDay();
     commits.push({
       repo,
       hash,
       name,
       email: (email || '').toLowerCase(),
       iso,
-      date: `${y}-${mo}-${d}`,
-      year: +y,
-      month: +mo - 1,
-      hour: +h,
-      minute: +mi,
-      weekday: (weekdaySun0 + 6) % 7, // 0 = Monday
-      ts: Date.parse(iso),
+      ...clock,
       subject,
       files,
     });
@@ -144,7 +136,9 @@ function parseLog(stdout, repo) {
  */
 export async function collect({ repos, year, authors = [] }) {
   const want = new Set(authors.map((a) => a.toLowerCase()));
-  const since = `${year}-01-01`;
+  // Without a time git would use the current time of day and drop early January 1st commits.
+  // One day of slack for time zones: the c.year check below trims the rest.
+  const since = `${year - 1}-12-31T00:00:00`;
   const all = [];
   const seen = new Set();
   const repoNames = new Map();
@@ -154,7 +148,7 @@ export async function collect({ repos, year, authors = [] }) {
       let out;
       try {
         out = await git(repoPath, [
-          'log', '--all', '--no-merges', `--since=${since}`, '--numstat', '--no-color',
+          'log', '--exclude=refs/stash', '--all', '--no-merges', `--since=${since}`, '--numstat', '--no-color',
           `--pretty=format:${RS}%H${US}%an${US}%ae${US}%aI${US}%s`,
         ]);
       } catch {
